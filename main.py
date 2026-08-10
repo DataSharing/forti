@@ -93,12 +93,22 @@ def fmg_proxy_call(adom: str, device: str, resource: str, vdom: str = "root"):
 
 
 def get_managed_switches(adom: str, device: str, vdom: str = "root"):
-    data = fmg_proxy_call(adom, device, "/api/v2/monitor/switch-controller/managed-switch", vdom)
+    data = fmg_proxy_call(
+        adom,
+        device,
+        "/api/v2/monitor/switch-controller/managed-switch/status",
+        vdom
+    )
     return data.get("results", data)
 
 
 def get_managed_aps(adom: str, device: str, vdom: str = "root"):
-    data = fmg_proxy_call(adom, device, "/api/v2/monitor/wifi/managed_ap", vdom)
+    data = fmg_proxy_call(
+        adom,
+        device,
+        "/api/v2/monitor/wifi/managed_ap",
+        vdom
+    )
     return data.get("results", data)
 
 
