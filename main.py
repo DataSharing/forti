@@ -62,6 +62,7 @@ def fmg_proxy_call(adom: str, device: str, resource: str, vdom: str = "root"):
     }
 
     resp = requests.post(BASE_URL, headers=HEADERS, json=payload, verify=False, timeout=30)
+    print(json.dumps(resp.json(), indent=2, ensure_ascii=False))
     resp.raise_for_status()
     body = resp.json()
 
